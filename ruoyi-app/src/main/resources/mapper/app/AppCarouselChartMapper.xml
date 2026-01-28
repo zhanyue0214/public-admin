@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppCarouselChartMapper">
+
+
+    <sql id="selectAppCarouselChartVo">
+        select id,
+               app_id,
+               img,
+               sort,
+               jump_type,
+               jump_h5,
+               jump_applet_appid,
+               jump_applet_path,
+               jump_task_id,
+               status,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_carousel_chart
+    </sql>
+
+    <select id="selectAppCarouselChartList" parameterType="AppCarouselChart" resultType="AppCarouselChart">
+        <include refid="selectAppCarouselChartVo"/>
+        where del_flag = 0
+        <if test="appId != null  and appId != ''">and app_id = #{appId}</if>
+        <if test="img != null  and img != ''">and img = #{img}</if>
+        <if test="sort != null ">and sort = #{sort}</if>
+        <if test="jumpType != null  and jumpType != ''">and jump_type = #{jumpType}</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by create_time desc
+    </select>
+
+</mapper>

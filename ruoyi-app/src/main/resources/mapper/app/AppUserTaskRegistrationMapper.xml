@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppUserTaskRegistrationMapper">
+
+
+    <sql id="selectAppUserTaskRegistrationVo">
+        select id,
+               user_tb_id,
+               task_id,
+               review_time,
+               commission,
+               reason_for_rejection,
+               reason_for_img,
+               is_complaint,
+               submit_time,
+               status,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_user_task_registration
+    </sql>
+
+    <select id="selectAppUserTaskRegistrationList" parameterType="AppUserTaskRegistration"
+            resultType="AppUserTaskRegistration">
+        <include refid="selectAppUserTaskRegistrationVo"/>
+        where del_flag = 0
+        <if test="userTbId != null ">and user_tb_id = #{userTbId}</if>
+        <if test="taskId != null ">and task_id = #{taskId}</if>
+        <if test="reviewTime != null ">and review_time = #{reviewTime}</if>
+        <if test="commission != null ">and commission = #{commission}</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by create_time desc
+    </select>
+
+    <select id="listByStatus"
+            parameterType="com.ruoyi.app.vio.app.userTaskRegistration.UserTaskRegistrationListByStatusVio"
+            resultType="com.ruoyi.app.po.app.userTaskRegistration.UserTaskRegistrationListByStatusPo">
+        SELECT r.id,r.`status`,r.create_time,r.commission,u.img,ut.project_title,ut.project_name,ut.type,ut.id as taskId
+        FROM `app_user_task_registration` r,app_user u,app_user_task ut
+        where r.user_tb_id = u.id and r.del_flag = 0 and u.del_flag = 0
+        and r.task_id = ut.id and ut.del_flag = 0 and ut.`status` = 1
+        and r.user_tb_id = #{userId}
+        <if test="status != null and status != ''">and r.status = #{status}</if>
+        order by create_time desc
+    </select>
+
+    <select id="getNotNullList"
+            parameterType="com.ruoyi.app.po.app.userTaskRegistration.UserTaskRegistrationGetNotNullListPo"
+            resultType="com.ruoyi.app.po.app.userTaskRegistration.UserTaskRegistrationGetNotNullListReturnPo">
+        SELECT ts.id,
+               ts.type,
+               ts.sort,
+               tsm.id  as mesId,
+               case
+                   when ts.type = '5' then tsm.img_path
+                   when ts.type = '6' then tsm.text_mes
+                   end as mes
+        FROM `app_user_task_step` ts
+                 LEFT JOIN app_user_task_registration_mes tsm
+                           on ts.id = tsm.task_step_id and tsm.del_flag = 0 and tsm.user_tb_id = #{userTbId} and
+                              registration_id = #{registrationId}
+        where ts.del_flag = 0
+          and ts.type in ('5', '6')
+          and ts.task_id = #{taskId}
+        HAVING mes is null
+            or mes = ''
+        order by ts.sort asc
+    </select>
+
+    <select id="listCountByTaskIds"
+            resultType="com.ruoyi.app.po.app.userTaskRegistration.UserTaskRegistrationListCountByTaskIdsXmlReturnPo">
+        select task_id,`status`,count(1) as count
+        from app_user_task_registration
+        where del_flag = 0 and task_id in
+        <foreach collection="taskIds" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        GROUP BY task_id,`status`;
+    </select>
+
+    <resultMap type="com.ruoyi.app.po.app.userTaskRegistration.UserTaskRegistrationListReviewByTaskIdPo"
+               id="listReviewByTaskIdReturn">
+        <result property="registrationId" column="registrationId"/>
+        <result property="userId" column="userId"/>
+        <result property="userImg" column="userImg"/>
+        <result property="userName" column="user_name"/>
+        <result property="createTime" column="create_time"/>
+        <result property="submitTime" column="submit_time"/>
+        <result property="reasonForRejection" column="reason_for_rejection"/>
+        <result property="reasonForImg" column="reason_for_img"/>
+        <collection property="childrenList"
+                    ofType="com.ruoyi.app.po.app.userTaskRegistration.UserTaskRegistrationListReviewByTaskIdChildrenPo">
+            <result property="id" column="mesId"/>
+            <result property="instructions" column="instructions"/>
+            <result property="textMes" column="text_mes"/>
+            <result property="imgPath" column="img_path"/>
+        </collection>
+    </resultMap>
+
+    <select id="listReviewByIdOrTaskId" resultMap="listReviewByTaskIdReturn">
+        select tr.id  as registrationId,
+               tr.create_time,
+               tr.submit_time,
+               tr.reason_for_rejection,
+               tr.reason_for_img,
+               trm.id as mesId,
+               trm.instructions,
+               trm.text_mes,
+               trm.img_path,
+               u.user_name,
+               u.img  as userImg,
+               u.id   as userId
+        from app_user_task_registration tr,
+             app_user_task_registration_mes trm,
+             app_user u
+        where tr.del_flag = 0
+          and trm.del_flag = 0
+          and tr.id = trm.registration_id
+          and u.del_flag = 0
+          and u.id = tr.user_tb_id
+        <if test="id != null">
+          and tr.id = #{id}
+        </if>
+        <if test="taskId != null">
+            and tr.task_id = #{taskId}
+            and tr.`status` = 1
+        </if>
+        order by tr.create_time, trm.sort asc
+    </select>
+
+</mapper>

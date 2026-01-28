@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app2.mapper.App2TextScrollingMapper">
+
+
+    <sql id="selectApp2TextScrollingVo">
+        select id,
+               img,
+               mes,
+               sort,
+               status,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app2_text_scrolling
+    </sql>
+
+    <select id="selectApp2TextScrollingList" parameterType="App2TextScrolling" resultType="App2TextScrolling">
+        <include refid="selectApp2TextScrollingVo"/>
+        where del_flag = 0
+        <if test="mes != null  and mes != ''">and mes = #{mes}</if>
+        <if test="sort != null ">and sort = #{sort}</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by sort desc,create_time desc
+    </select>
+
+</mapper>

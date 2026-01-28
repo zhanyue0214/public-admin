@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app4GameTrial.mapper.App4UserMapper">
+
+
+    <sql id="selectApp4UserVo">
+        select id,
+               phone,
+               pwd,
+               img,
+               user_name,
+               balance,
+               real_name,
+               status,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app4_user
+    </sql>
+
+    <select id="selectApp4UserList" parameterType="App4User" resultType="App4User">
+        <include refid="selectApp4UserVo"/>
+        where del_flag = 0
+        <if test="phone != null  and phone != ''">and phone = #{phone}</if>
+        <if test="pwd != null  and pwd != ''">and pwd = #{pwd}</if>
+        <if test="userName != null  and userName != ''">and user_name like concat('%', #{userName}, '%')</if>
+        <if test="balance != null ">and balance = #{balance}</if>
+        <if test="realName != null  and realName != ''">and real_name like concat('%', #{realName}, '%')</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by create_time desc
+    </select>
+
+</mapper>

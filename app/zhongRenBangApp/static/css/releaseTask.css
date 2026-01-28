@@ -1,0 +1,134 @@
+page {
+	--color1: var(--color3);
+	--color2: #F8F0F6;
+	--colorButtonBg: var(--colorText4);
+}
+
+.releaseTask-single {
+	border-bottom: var(--padding1) solid var(--colorBg);
+}
+
+.releaseTask-single:last-child {
+	border-bottom: 0;
+}
+
+.releaseTask-single-padding {
+	padding: var(--padding);
+}
+
+.releaseTask-single-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.releaseTask-single-header-prompt {
+	color: var(--colorText3);
+	display: flex;
+	align-items: center;
+	font-size: var(--fontSizeM);
+}
+
+.releaseTask-single-header-prompt-icon {
+	margin-right: var(--padding1);
+	font-size: var(--fontSizeM);
+}
+
+.releaseTask-single-mes {
+	margin-top: var(--padding);
+}
+
+/* releaseTaskMesSingle组件(开始) */
+.releaseTaskMesSingle {
+	border-bottom: 1rpx solid var(--colorBg);
+}
+
+.releaseTaskMesSingle:last-child {
+	border-bottom: 0;
+}
+
+.releaseTaskMesSingle-main {
+	display: flex;
+	align-items: flex-start;
+	padding: var(--padding);
+}
+
+.releaseTaskMesSingle-main2 {
+	padding-top: 0;
+	display: flex;
+	align-items: center;
+}
+
+/* #ifdef MP-ALIPAY */
+.releaseTaskMesSingle-main2:first-child {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+/* #endif */
+
+.releaseTaskMesSingle-label {
+	white-space: nowrap;
+}
+
+.releaseTaskMesSingle-value {
+	flex: 1;
+	margin-left: var(--padding);
+
+
+}
+
+.releaseTaskMesSingle-value-input {
+	width: 90%;
+	/* #ifdef MP-ALIPAY */
+	margin-top: -8rpx;
+	/* #endif */
+}
+
+.releaseTaskMesSingle-value-picker1 {
+	background-color: aqua;
+	width: 100%;
+	flex: 1;
+}
+
+.releaseTaskMesSingle-value-picker {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex: 1;
+}
+
+.releaseTaskMesSingle-value-bottom {
+	color: var(--color1);
+	margin-top: var(--padding2);
+}
+
+/* releaseTaskMesSingle组件(结束) */
+
+/* 添加图片(开始) */
+
+.chooseAndAddImg-null {
+	background-color: var(--color1);
+	color: var(--colorText1);
+	height: var(--imgSize);
+	width: var(--imgSize);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+}
+
+.chooseAndAddImg-img{
+	height: var(--imgSize);
+	width: var(--imgSize);
+}
+
+.chooseAndAddImg-null-icon {
+	font-size: calc(var(--imgSize) * 0.6);
+}
+
+.chooseAndAddImg-null-text {}
+
+/* 添加图片(结束) */

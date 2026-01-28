@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app4GameTrial.mapper.App4GameTrialAdTypeMapper">
+
+
+    <sql id="selectApp4GameTrialAdTypeVo">
+        select id,
+               code_mes,
+               name,
+               sort,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app4_game_trial_ad_type
+    </sql>
+
+    <select id="selectApp4GameTrialAdTypeList" parameterType="App4GameTrialAdType" resultType="App4GameTrialAdType">
+        <include refid="selectApp4GameTrialAdTypeVo"/>
+        where del_flag = 0
+        <if test="codeMes != null  and codeMes != ''">and code_mes = #{codeMes}</if>
+        <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+        order by sort desc,create_time desc
+    </select>
+
+</mapper>

@@ -1,0 +1,32 @@
+# 开发环境配置
+server:
+    # 服务器的HTTP端口
+    port: 9000
+# 项目相关配置
+ruoyi:
+    # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
+    profile: /usr/java/java_file
+
+# 数据源配置
+spring:
+    datasource:
+        druid:
+            # 主库数据源
+            master:
+                url: jdbc:mysql://localhost:3306/da_shang?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+                username: da_shang
+                password: d7pWkbNzTpETsXhn
+
+    # redis 配置
+    redis:
+        # 地址
+        host: localhost
+        # 端口，默认为6379
+        port: 6379
+        # 数据库索引
+        database: 1
+        # 密码
+        password:
+
+cjx:
+    is-test: false

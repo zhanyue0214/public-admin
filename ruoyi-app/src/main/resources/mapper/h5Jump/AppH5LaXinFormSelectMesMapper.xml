@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.h5Jump.mapper.AppH5LaXinFormSelectMesMapper">
+
+
+    <sql id="selectAppH5LaXinFormSelectMesVo">
+        select id,
+               select_id,
+               name,
+               sort,
+               status,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_h5_la_xin_form_select_mes
+    </sql>
+
+    <select id="selectAppH5LaXinFormSelectMesList" parameterType="AppH5LaXinFormSelectMes"
+            resultType="AppH5LaXinFormSelectMes">
+        <include refid="selectAppH5LaXinFormSelectMesVo"/>
+        where del_flag = 0
+        <if test="selectId != null ">and select_id = #{selectId}</if>
+        <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by create_time desc
+    </select>
+
+</mapper>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app4GameTrial.mapper.App4WithdrawalRulesMapper">
+
+
+    <sql id="selectApp4WithdrawalRulesVo">
+        select id, amount, task_count, sort, review_status, status, del_flag, create_by, create_time, update_by, update_time
+        from app4_withdrawal_rules
+    </sql>
+
+    <select id="selectApp4WithdrawalRulesList" parameterType="App4WithdrawalRules" resultType="App4WithdrawalRules">
+        <include refid="selectApp4WithdrawalRulesVo"/>
+        where del_flag = 0
+                    <if test="amount != null "> and amount = #{amount}</if>
+                    <if test="taskCount != null "> and task_count = #{taskCount}</if>
+                    <if test="status != null  and status != ''"> and status = #{status}</if>
+                    <if test="reviewStatus != null  and reviewStatus != ''"> and review_status = #{reviewStatus}</if>
+        order by sort desc,amount asc
+    </select>
+
+</mapper>

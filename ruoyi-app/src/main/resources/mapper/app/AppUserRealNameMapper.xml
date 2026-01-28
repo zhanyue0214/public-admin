@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppUserRealNameMapper">
+
+
+    <sql id="selectAppUserRealNameVo">
+        select id,
+               user_tb_id,
+               real_name,
+               id_card,
+               phone,
+               qq,
+               we_chat,
+               alipay_logon_id,
+               alipay_name,
+               status,
+               reason_for_rejection,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_user_real_name
+    </sql>
+
+    <select id="selectAppUserRealNameList" parameterType="AppUserRealName" resultType="AppUserRealName">
+        <include refid="selectAppUserRealNameVo"/>
+        where del_flag = 0
+        <if test="userTbId != null  and userTbId != ''">and user_tb_id = #{userTbId}</if>
+        <if test="realName != null  and realName != ''">and real_name like concat('%', #{realName}, '%')</if>
+        <if test="idCard != null  and idCard != ''">and id_card = #{idCard}</if>
+        <if test="phone != null  and phone != ''">and phone = #{phone}</if>
+        <if test="qq != null  and qq != ''">and qq = #{qq}</if>
+        <if test="weChat != null  and weChat != ''">and we_chat = #{weChat}</if>
+        <if test="alipayLogonId != null  and alipayLogonId != ''">and alipay_logon_id = #{alipayLogonId}</if>
+        <if test="alipayName != null  and alipayName != ''">and alipay_name = #{alipayName}</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by create_time desc
+    </select>
+
+</mapper>

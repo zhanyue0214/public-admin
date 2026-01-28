@@ -1,0 +1,32 @@
+page {
+	--color1: #006EFF;
+	--color2: #ff0000;
+	--color3: #FF7C06;
+	--color4: #FFEEE1;
+	--color5: #67C23A;
+	--color6: #ecf5ff;
+	--colorText1: #fff;
+	--colorText2: #73767a;
+	--colorText3: #b1b3b8;
+	--colorText4: #c8c9cc;
+	--colorText5: #EFEFEF;
+	--padding: 30rpx;
+	--padding1: 10rpx;
+	--padding2: 20rpx;
+	--colorMask: #00000050;
+	--borderRadius: 10rpx;
+	--fontSizeM: 24rpx;
+	--fontSize2: 34rpx;
+	--heightHeader: 88rpx;
+	--imgSize: 150rpx;
+	--heightBottom: 100rpx;
+	/* #ifdef H5 */
+	--heightTitle: 44px;
+	--heightTabbar: 50px;
+	/* #endif */
+	/* #ifndef H5 */
+	--heightTitle: 0;
+	--heightTabbar: 50px;
+	/* #endif */
+
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppUserTaskStepMapper">
+
+
+    <sql id="selectAppUserTaskStepVo">
+        select id,
+               task_id,
+               sort,
+               type,
+               instructions,
+               text,
+               img,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_user_task_step
+    </sql>
+
+    <select id="selectAppUserTaskStepList" parameterType="AppUserTaskStep" resultType="AppUserTaskStep">
+        <include refid="selectAppUserTaskStepVo"/>
+        where del_flag = 0
+        <if test="taskId != null ">and task_id = #{taskId}</if>
+        <if test="type != null ">and type = #{type}</if>
+        <if test="instructions != null  and instructions != ''">and instructions like concat('%', #{instructions},
+            '%')
+        </if>
+        order by create_time desc
+    </select>
+
+    <select id="listByTaskId" resultType="com.ruoyi.app.po.app.task.UserTaskStepPo">
+        SELECT ts.id,ts.task_id as taskId,ts.sort,ts.instructions,ts.type,tsm.id as mesId,ts.img,tsm.img_path as imgUserPath,
+               case
+                   when ts.type = '4' then ts.text
+                   else tsm.text_mes
+                   end as text,
+               case
+                   when ts.type = '6' then true
+                   else false
+                   end as notNullText,
+               case
+                   when ts.type = '5' then true
+                   else false
+                   end as notNullImg
+        FROM `app_user_task_step` ts
+        LEFT JOIN (
+            select tms1.*
+            from app_user_task_registration_mes tms1,app_user_task_registration tm
+            where tms1.registration_id = tm.id and tms1.del_flag = 0 and tm.del_flag = 0 and (tm.`status` = '0' or tm.`status` = '1')
+              and tms1.registration_id = #{registrationId}
+        ) tsm on ts.id = tsm.task_step_id and tsm.del_flag = 0 and tsm.user_tb_id = #{userTbId}
+        where ts.del_flag = 0
+          and ts.task_id = #{taskId}
+        order by ts.sort asc,ts.create_time desc
+    </select>
+
+</mapper>

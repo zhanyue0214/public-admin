@@ -1,0 +1,131 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/my/my",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/test/test",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/userBalanceLog/userBalanceLog",
+			"style": {
+				"navigationBarTitleText": "收入提现记录"
+			}
+		},
+		{
+			"path": "pages/taskRelease/taskRelease",
+			"style": {
+				"navigationBarTitleText": "我的发布"
+			}
+		},
+		{
+			"path": "pages/taskReceive/taskReceive",
+			"style": {
+				"navigationBarTitleText": "我的接单"
+			}
+		},
+		{
+			"path": "pages/releaseTask/releaseTask",
+			"style": {
+				"navigationBarTitleText": "发布任务"
+			}
+		},
+		{
+			"path": "pages/myRule/myRule",
+			"style": {
+				"navigationBarTitleText": ""
+			}
+		},
+		{
+			"path": "pages/taskDetail/taskDetail",
+			"style": {
+				"navigationBarTitleText": "任务详情",
+				"backgroundColorTop": "#F56C6C"
+
+			}
+		},
+		{
+			"path": "pages/taskReview/taskReview",
+			"style": {
+				"navigationBarTitleText": "审核详情"
+			}
+		},
+		{
+			"path": "pages/taskReviewReject/taskReviewReject",
+			"style": {
+				"navigationBarTitleText": "审核驳回"
+			}
+		},
+		{
+			"path": "pages/taskAuditResults/taskAuditResults",
+			"style": {
+				"navigationBarTitleText": "审核详情"
+			}
+		},
+		{
+			"path" : "pages/loginErr/loginErr",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/myWeb/myWeb",
+			"style": {
+				"navigationBarTitleText": "",
+				"navigationStyle": "custom"
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#b1b3b8",
+		"selectedColor": "#409EFF",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [{
+				"selectedIconPath": "/static/img/tabbar/index_.png",
+				"iconPath": "/static/img/tabbar/index.png",
+				"pagePath": "pages/index/index",
+				"text": "首页"
+			},
+			{
+				"selectedIconPath": "/static/img/tabbar/my_.png",
+				"iconPath": "/static/img/tabbar/my.png",
+				"pagePath": "pages/my/my",
+				"text": "我的"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTitleText": "myApp",
+		// #ifdef MP-ALIPAY
+		"usingComponents": {
+			"feeds": "plugin://xlightPlugin/feeds",
+			"ad-task-component": "plugin://xlightPlugin/ad-task-component"
+		}
+		// #endif
+	},
+	"uniIdRouter": {},
+	"plugins": {
+		"xlightPlugin": {
+			"version": "*",
+			"provider": "2021001192652032"
+		}
+	}
+}

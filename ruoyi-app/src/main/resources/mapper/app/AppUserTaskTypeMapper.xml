@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppTaskTypeMapper">
+
+
+    <sql id="selectAppTaskTypeVo">
+        select id,
+               name,
+               color_bg,
+               icon,
+               sort,
+               status,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_user_task_type
+    </sql>
+
+    <select id="selectAppTaskTypeList" parameterType="AppUserTaskType" resultType="AppUserTaskType">
+        <include refid="selectAppTaskTypeVo"/>
+        where del_flag = 0
+        <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by sort desc,create_time asc
+    </select>
+
+</mapper>

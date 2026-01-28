@@ -1,0 +1,26 @@
+.content {
+	--heightHeader: 300rpx;
+	--heightMoney: 100rpx;
+	--heightTaskType: 40rpx;
+
+	background-color: var(--colorBg);
+	padding: var(--padding6) var(--padding);
+
+	/* #ifdef H5 */
+	height: calc(100vh - var(--padding6) - var(--padding6) - 100rpx);
+	/* #endif */
+	/* #ifndef H5 */
+	/* height: calc(100vh - var(--padding6) - var(--padding6)); */
+	/* #endif */
+
+}
+
+.indexTask-list {
+	max-height: 60vh;
+	/* #ifdef H5 */
+	/* height: calc(100vh - var(--heightHeader) - var(--heightMoney) - var(--heightTaskType) - calc(var(--padding3) * 3) - calc(var(--padding) * 2) - 100rpx); */
+	/* #endif */
+	/* #ifndef H5 */
+	/* height: calc(100vh - var(--heightHeader) - var(--heightMoney) - var(--heightTaskType) - calc(var(--padding3) * 3) - calc(var(--padding) * 2)); */
+	/* #endif */
+}

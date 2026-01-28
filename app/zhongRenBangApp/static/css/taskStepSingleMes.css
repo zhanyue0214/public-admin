@@ -1,0 +1,109 @@
+
+.taskStepSingleMes-header {
+	display: flex;
+	align-items: flex-start;
+}
+
+.taskStepSingleMes-header-index {
+	--fontSize: 40rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--color1);
+	color: var(--colorText1);
+	border-radius: 100rpx;
+	font-weight: bold;
+	height: var(--fontSize);
+	width: var(--fontSize);
+	font-size: calc(var(--fontSize) * 0.7);
+
+}
+
+.taskStepSingleMes-header-mes {
+	flex: 1;
+	margin-left: var(--padding2);
+
+
+
+}
+
+.taskStepSingleMes-header-mes-instructions {
+	max-width: 100%;
+	white-space: normal;
+	/* 允许文本换行 */
+	word-wrap: break-word;
+	/* 或者 overflow-wrap: break-word; */
+	word-break: break-word;
+	/* 在需要时拆分单词 */
+}
+
+.taskStepSingleMes-header-mes-main {
+	margin: var(--padding2) 0;
+	max-width: 100%;
+	/* overflow: auto; */
+}
+
+
+.taskStepSingleMes-header-mes-main-1 {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+
+}
+
+.taskStepSingleMes-header-mes-main-1-single {
+	padding: var(--padding1) var(--padding);
+	margin-left: var(--padding2);
+}
+
+.taskStepSingleMes-header-mes-main-1-single1 {
+	background-color: var(--colorButtonBg);
+}
+
+.taskStepSingleMes-header-mes-main-1-single2 {
+	background-color: var(--color1);
+	color: var(--colorText1);
+}
+
+.taskStepSingleMes-header-mes-main-1-single:first-child {
+	margin-left: 0;
+}
+
+.taskStepSingleMes-header-mes-main-img {
+	display: flex;
+	align-items: flex-start;
+}
+
+.taskStepSingleMes-header-mes-main-img-left {
+	position: relative;
+}
+
+.taskStepSingleMes-header-mes-main-img-label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	background-color: var(--color1);
+	color: var(--colorText1);
+	padding: 6rpx var(--padding2);
+	border-radius: 0 100rpx 100rpx 0;
+}
+
+.taskStepSingleMes-header-mes-main-img-right {
+	margin-left: var(--padding);
+}
+
+.taskStepSingleMes-header-mes-main-img-right-button-single {
+	margin-top: var(--padding2);
+	padding: var(--padding1) var(--padding2);
+	background-color: var(--colorButtonBg);
+}
+
+.taskStepSingleMes-header-mes-main-img-right-button-single:first-child {
+	margin-top: 0;
+	background-color: var(--color1);
+	color: var(--colorText1);
+}
+
+.taskStepSingleMes-header-mes-main-img-img {
+	width: 250rpx;
+}

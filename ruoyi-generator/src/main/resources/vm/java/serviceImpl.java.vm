@@ -1,0 +1,178 @@
+package ${packageName}.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import java.util.Arrays;
+import java.util.List;
+    #foreach ($column in $columns)
+        #if($column.javaField == 'createTime' || $column.javaField == 'updateTime')
+        import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+        import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
+        import com.ruoyi.common.utils.DateUtils;
+            #break
+        #end
+    #end
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+    #if($table.sub)
+    import java.util.ArrayList;
+    import com.ruoyi.common.utils.StringUtils;
+    import org.springframework.transaction.annotation.Transactional;
+    import ${packageName}.domain.${subClassName};
+    #end
+import com.ruoyi.common.app.AppConst;
+import ${packageName}.domain.${ClassName};
+import ${packageName}.service.I${ClassName}Service;
+import ${packageName}.mapper.${ClassName}Mapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.ruoyi.app.vio.UpdateStatusVio;
+
+/**
+ * ${functionName}Service业务层处理
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Service
+public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${ClassName}> implements I${ClassName}Service
+{
+
+    /**
+     * 查询${functionName}
+     *
+     * @param ${pkColumn.javaField} ${functionName}主键
+     * @return ${functionName}
+     */
+    @Override
+    public ${ClassName} select${ClassName}By${pkColumn.capJavaField}(${pkColumn.javaType} ${pkColumn.javaField})
+    {
+        return this.getMesById(${pkColumn.javaField});
+    }
+
+    /**
+     * 查询${functionName}列表
+     *
+     * @param ${className} ${functionName}
+     * @return ${functionName}
+     */
+    @Override
+    public List<${ClassName}> select${ClassName}List(${ClassName} ${className})
+    {
+        return this.getBaseMapper().select${ClassName}List(${className});
+    }
+
+    /**
+     * 新增${functionName}
+     *
+     * @param ${className} ${functionName}
+     * @return 结果
+     */
+        #if($table.sub)
+        @Transactional
+        #end
+    @Override
+    public boolean insert${ClassName}(${ClassName} ${className})
+    {
+        #if($table.sub)
+            int rows = this.getBaseMapper().insert${ClassName}(${className});
+            insert${subClassName}(${className});
+            return rows;
+        #else
+            return this.save(${className});
+        #end
+    }
+
+    /**
+     * 修改${functionName}
+     *
+     * @param ${className} ${functionName}
+     * @return 结果
+     */
+        #if($table.sub)
+        @Transactional
+        #end
+    @Override
+    public boolean update${ClassName}(${ClassName} ${className})
+    {
+        #if($table.sub)
+            this.getBaseMapper().delete${subClassName}By${subTableFkClassName}(${className}.get${pkColumn.capJavaField}());
+            insert${subClassName}(${className});
+        #end
+        return this.updateById(${className});
+    }
+    #if($table.sub)
+    @Transactional
+    #end
+    #if($table.sub)
+
+    /**
+     * 新增${subTable.functionName}信息
+     *
+     * @param ${className} ${functionName}对象
+     */
+    public void insert${subClassName}(${ClassName} ${className})
+    {
+        List<${subClassName}> ${subclassName}List = ${className}.get${subClassName}List();
+        ${pkColumn.javaType} ${pkColumn.javaField} = ${className}.get${pkColumn.capJavaField}();
+        if (StringUtils.isNotNull(${subclassName}List))
+        {
+            List<${subClassName}> list = new ArrayList<${subClassName}>();
+            for (${subClassName} ${subclassName} : ${subclassName}List)
+            {
+                ${subclassName}.set${subTableFkClassName}(${pkColumn.javaField});
+                list.add(${subclassName});
+            }
+            if (list.size() > 0)
+            {
+                this.getBaseMapper().batch${subClassName}(list);
+            }
+        }
+    }
+    #end
+
+    /**
+     * 根据id获取数据
+     *
+     * @param ${pkColumn.javaField} ${functionName}主键
+     * @return ${functionName}
+     */
+    @Override
+    public ${ClassName} getMesById(${pkColumn.javaType} ${pkColumn.javaField}) {
+        if (ObjectUtils.isEmpty(${pkColumn.javaField})) {
+            throw new RuntimeException("${pkColumn.javaField}不能为空");
+        }
+        ${ClassName} byId = this.getById(${pkColumn.javaField});
+        if (ObjectUtils.isEmpty(byId)) {
+            throw new RuntimeException("未找到对应数据");
+        }
+        return byId;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean deleteByIds(${pkColumn.javaType}[] ${pkColumn.javaField}s)
+    {
+        return this.removeBatchByIds(Arrays.asList(${pkColumn.javaField}s));
+    }
+
+    @Override
+    public boolean updateStatus(UpdateStatusVio vio) {
+        LambdaUpdateWrapper<${ClassName}> lamU = new LambdaUpdateWrapper<>();
+        lamU.eq(${ClassName}::getId, vio.getId());
+        lamU.set(${ClassName}::getStatus, vio.getStatus());
+        lamU.setSql("version=version+1");
+        return this.update(lamU);
+    }
+
+    /**
+     * 获取查询的LambdaQueryWrapper
+     *
+     * @return 查询的LambdaQueryWrapper
+     */
+    private LambdaQueryWrapper<${ClassName}> getLamQ() {
+        LambdaQueryWrapper<${ClassName}> lamQ = Wrappers.lambdaQuery();
+        lamQ.orderByDesc(${ClassName}::getCreateTime);
+        return lamQ;
+    }
+
+}

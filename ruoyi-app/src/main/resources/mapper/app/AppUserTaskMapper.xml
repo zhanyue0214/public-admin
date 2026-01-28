@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppUserTaskMapper">
+
+
+    <sql id="selectAppUserTaskVo">
+        select id,
+               user_tb_id,
+               img,
+               type,
+               equipment,
+               project_name,
+               project_title,
+               project_description,
+               limited_time,
+               review_time,
+               frequency_type,
+               number_of_repetitions,
+               backend_review_time,
+               commission,
+               number_of_task,
+               sort,
+               status,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_user_task
+    </sql>
+
+    <select id="selectAppUserTaskList" parameterType="AppUserTask" resultType="AppUserTask">
+        <include refid="selectAppUserTaskVo"/>
+        where del_flag = 0
+        <if test="userTbId != null ">and user_tb_id = #{userTbId}</if>
+        <if test="type != null ">and type = #{type}</if>
+        <if test="equipment != null  and equipment != ''">and equipment = #{equipment}</if>
+        <if test="projectName != null  and projectName != ''">and project_name like concat('%', #{projectName}, '%')
+        </if>
+        <if test="limitedTime != null ">and limited_time = #{limitedTime}</if>
+        <if test="reviewTime != null ">and review_time = #{reviewTime}</if>
+        <if test="frequencyType != null  and frequencyType != ''">and frequency_type = #{frequencyType}</if>
+        <if test="backendReviewTime != null ">and backend_review_time = #{backendReviewTime}</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by sort desc,create_time desc
+    </select>
+
+    <select id="getAppIndexUserTaskList" parameterType="com.ruoyi.app.po.app.userTask.UserTaskGetAppIndexUserTaskListPo"
+            resultType="com.ruoyi.app.po.app.userTask.UserTaskGetUserTaskListPo">
+        SELECT aut.id,
+        aut.img,
+        aut.project_title as title,
+        aut.project_description as subTitle,
+        aut.commission as money,
+        aut.number_of_task as numberOfTask,
+        aut.status,
+        aut.del_flag,
+        COUNT(autr.id) AS current_registrations,
+        (aut.number_of_task - COUNT(autr.id)) AS remaining_slots
+        FROM app_user_task aut
+        LEFT JOIN app_user_task_registration autr ON aut.id = autr.task_id
+        INNER JOIN app_user au ON aut.user_tb_id = au.id
+        WHERE au.del_flag = 0
+        AND au.status = 1
+        <if test="appid != null and appid != ''">AND au.app_id = #{appid}</if>
+        GROUP BY aut.id
+        HAVING COUNT(autr.id) &lt; aut.number_of_task AND aut.status in ('0', '1', '2')
+        ORDER BY aut.sort DESC, aut.create_time DESC
+    </select>
+
+    <select id="obtainTheNumberOfPendingAudits" parameterType="java.lang.String"
+            resultType="java.lang.Long">
+        select count(r.id)
+        from app_user_task_registration r,
+             app_user_task t
+        where r.task_id = t.id
+          and r.del_flag = 0
+          and t.del_flag = 0
+          and r.`status` = 1
+          and t.user_tb_id = #{userTbId}
+    </select>
+
+</mapper>

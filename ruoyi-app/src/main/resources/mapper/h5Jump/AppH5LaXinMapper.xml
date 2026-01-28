@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.h5Jump.mapper.AppH5LaXinMapper">
+
+
+    <sql id="selectAppH5LaXinVo">
+        select id,
+               url,
+               remark,
+               title,
+               back_img,
+               button_text,
+               jump_type,
+               jump_h5,
+               sort,
+               status,
+               version,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_h5_la_xin
+    </sql>
+
+    <select id="selectAppH5LaXinList" parameterType="AppH5LaXin" resultType="AppH5LaXin">
+        <include refid="selectAppH5LaXinVo"/>
+        where del_flag = 0
+        <if test="url != null  and url != ''">and url = #{url}</if>
+        <if test="title != null  and title != ''">and title = #{title}</if>
+        <if test="buttonText != null  and buttonText != ''">and button_text = #{buttonText}</if>
+        <if test="jumpH5 != null  and jumpH5 != ''">and jump_h5 like concat('%', #{jumpH5}, '%')</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by sort desc,create_time desc
+    </select>
+
+</mapper>

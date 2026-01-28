@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app.mapper.AppAppletMapper">
+
+
+    <sql id="selectAppAppVo">
+        select id,
+               app_id,
+               name,
+               encryption,
+               alipay_public_key,
+               private_key,
+               public_key,
+               app_cert_path,
+               alipay_cert_path,
+               alipay_root_cert_path,
+               aes,
+               model_type,
+               ad1_space_code,
+               ad1_status,
+               ad2_space_code,
+               ad2_status,
+               ad3_space_code,
+               ad3_status,
+               ad4_space_code,
+               ad4_status,
+               ad5_space_code,
+               ad5_status,
+               ad6_space_code,
+               ad6_status,
+               remark,
+               status,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app_applet
+    </sql>
+
+    <select id="selectAppAppList" parameterType="AppApplet" resultType="AppApplet">
+        <include refid="selectAppAppVo"/>
+        where del_flag = 0
+        <if test="appId != null  and appId != ''">and app_id = #{appId}</if>
+        <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+        <if test="ad1Status != null  and ad1Status != ''">and ad1_status = #{ad1Status}</if>
+        <if test="modelType != null  and modelType != ''">and model_type = #{modelType}</if>
+        <if test="ad2Status != null  and ad2Status != ''">and ad2_status = #{ad2Status}</if>
+        <if test="ad3Status != null  and ad3Status != ''">and ad3_status = #{ad3Status}</if>
+        <if test="ad4Status != null  and ad4Status != ''">and ad4_status = #{ad4Status}</if>
+        <if test="ad5Status != null  and ad5Status != ''">and ad5_status = #{ad5Status}</if>
+        <if test="ad6Status != null  and ad6Status != ''">and ad6_status = #{ad6Status}</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        order by create_time desc
+    </select>
+
+</mapper>

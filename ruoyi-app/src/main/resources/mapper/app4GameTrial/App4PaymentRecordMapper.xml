@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.app4GameTrial.mapper.App4PaymentRecordMapper">
+
+
+    <sql id="selectApp4PaymentRecordVo">
+        select id,
+               user_tb_id,
+               rel_balance_log,
+               amount,
+               identity_type,
+               identity,
+               real_name,
+               status,
+               secondary_verification_label,
+               remark_mes,
+               response_code,
+               response_sub_code,
+               response_sub_mes,
+               response_json,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from app4_payment_record
+    </sql>
+
+    <select id="selectApp4PaymentRecordList" parameterType="App4PaymentRecord" resultType="App4PaymentRecord">
+        <include refid="selectApp4PaymentRecordVo"/>
+        where del_flag = 0
+        <if test="userTbId != null  and userTbId != ''">and user_tb_id = #{userTbId}</if>
+        <if test="relBalanceLog != null ">and rel_balance_log = #{relBalanceLog}</if>
+        <if test="amount != null ">and amount = #{amount}</if>
+        <if test="identityType != null  and identityType != ''">and identity_type = #{identityType}</if>
+        <if test="identity != null  and identity != ''">and identity = #{identity}</if>
+        <if test="realName != null  and realName != ''">and real_name like concat('%', #{realName}, '%')</if>
+        <if test="status != null  and status != ''">and status = #{status}</if>
+        <if test="secondaryVerificationLabel != null  and secondaryVerificationLabel != ''">and
+            secondary_verification_label = #{secondaryVerificationLabel}
+        </if>
+        <if test="remarkMes != null  and remarkMes != ''">and remark_mes = #{remarkMes}</if>
+        <if test="responseCode != null  and responseCode != ''">and response_code = #{responseCode}</if>
+        <if test="responseSubCode != null  and responseSubCode != ''">and response_sub_code = #{responseSubCode}</if>
+        <if test="responseSubMes != null  and responseSubMes != ''">and response_sub_mes = #{responseSubMes}</if>
+        <if test="responseJson != null  and responseJson != ''">and response_json = #{responseJson}</if>
+        order by create_time desc
+    </select>
+
+</mapper>

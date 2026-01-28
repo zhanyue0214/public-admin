@@ -1,0 +1,33 @@
+# 本地测试环境配置
+server:
+    # 服务器的HTTP端口
+    port: 8080
+# 项目相关配置
+ruoyi:
+    # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
+    profile: D:/testFile/zhongRenBang
+
+# 数据源配置
+spring:
+    datasource:
+        druid:
+            # 主库数据源
+            master:
+                url: jdbc:mysql://localhost:3306/zhong_ren_bang?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+                username: root
+                password: 123456
+
+    # redis 配置
+    redis:
+        # 地址
+        host: localhost
+        # 端口，默认为6379
+        port: 6379
+        # 数据库索引
+        database: 3
+        # 密码
+        password:
+
+cjx:
+    is-test: true
+

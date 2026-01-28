@@ -1,0 +1,13 @@
+.pageMain {
+	background-color: var(--colorBg);
+}
+
+.pageMain-model {
+	padding: var(--padding2);
+	background-color: #fff;
+	margin-bottom: var(--padding2);
+}
+
+.pageMain-model:last-child {
+	margin-bottom: 0;
+}
